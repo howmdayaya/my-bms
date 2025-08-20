@@ -18,22 +18,22 @@
     ]
   })
   const emit = defineEmits(['success'])
-const onSubmit = async () => {
-  await formRef.value.validate()
-  const isEdit = formModel.value.id
-  if (isEdit) {
-    // 编辑
-    await editArticleChannelService(formModel.value)
-    ElMessage.success('编辑成功')
-  } else {
-    // 添加
-    await addArticleChannelService(formModel.value)
-    ElMessage.success('添加成功')
+  const onSubmit = async () => {
+    await formRef.value.validate()
+    const isEdit = formModel.value.id
+    if (isEdit) {
+      // 编辑
+      await editArticleChannelService(formModel.value)
+      ElMessage.success('编辑成功')
+    } else {
+      // 添加
+      await addArticleChannelService(formModel.value)
+      ElMessage.success('添加成功')
+    }
+    // 无论添加还是编辑，都需要关闭弹窗
+    dialogVisible.value = false
+    emit('success')
   }
-  // 无论添加还是编辑，都需要关闭弹窗
-  dialogVisible.value = false
-  emit('success')
-}
 
 
 

@@ -4,8 +4,10 @@
   import ChannelSelect from './components/ChannelSelect.vue'
   import { getArticleListService } from '@/api/article'
   import { formatDate } from '@/utils/format'
+  import ArticleEdit from './components/ArticleEdit.vue'
 
-const loading = ref(false)
+
+  const loading = ref(false)
 
   // 文章列表 
   const articleList = ref([])
@@ -19,50 +21,80 @@ const loading = ref(false)
     cate_id: '',
     state: ''
   })
-    
+
   // 基于params参数 获取文章列表
   const getArticleList = async () => {
     loading.value = true
+
     const res = await getArticleListService(params.value)
     articleList.value = res.data.data
     total.value = res.data.total
+
     loading.value = false
   }
   getArticleList()
 
+  const articleEditRef = ref()
+  // 添加文章
+  const onAddArticle = () => {
+    articleEditRef.value.open({})
+  }
 
   // 编辑文章
   const onEditArticle = (row) => {
-    console.log(row)
+    articleEditRef.value.open(row)
+
   }
   // 删除文章
   const onDelArticle = (row) => {
     console.log(row)
   }
 
-// 分页逻辑
-const handleSizeChange = (size) => {
-  // console.log('当前每页条数',val)
-  // 每页条数改变时，重置当前页码为1
-  params.value.pagenum = 1
-  params.value.pagesize = size
-  // 基于最新的每页条数渲染
-  getArticleList()
-}
-const handleCurrentChange = (page) => {
-  // console.log('当前页码',val)
-  // 更新当前页
-  params.value.pagenum = page
-  // 基于最新的当前页渲染
-  getArticleList()
-}
+  // 分页逻辑
+  const handleSizeChange = (size) => {
+    // console.log('当前每页条数',val)
+    // 每页条数改变时，重置当前页码为1
+    params.value.pagenum = 1
+    params.value.pagesize = size
+    // 基于最新的每页条数渲染
+    getArticleList()
+  }
+  const handleCurrentChange = (page) => {
+    // console.log('当前页码',val)
+    // 更新当前页
+    params.value.pagenum = page
+    // 基于最新的当前页渲染
+    getArticleList()
+  }
+
+  // 搜索逻辑
+  const onSearch = () => {
+    // 重置当前页码为1
+    params.value.pagenum = 1
+    // 基于最新的搜索条件渲染
+    getArticleList()
+  }
+  // 重置逻辑
+  const onReset = () => {
+    // 重置搜索条件
+    params.value = {
+      pagenum: 1,
+      cate_id: '',
+      state: ''
+    }
+    // 基于最新的搜索条件渲染
+    getArticleList()
+  }
+
+// 控制抽屉显示和隐藏
+const visibileDrawer = ref(false)
 
 </script>
 
 <template>
   <page-container title="文章管理">
     <template #extra>
-      <el-button>添加文章</el-button>
+      <el-button type="primary" @click="onAddArticle">添加文章</el-button>
     </template>
     <!-- 表单 -->
     <el-form inline>
@@ -76,8 +108,8 @@ const handleCurrentChange = (page) => {
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary">搜索</el-button>
-        <el-button type="default">重置</el-button>
+        <el-button @click="onSearch" type="primary">搜索</el-button>
+        <el-button @click="onReset" type="default">重置</el-button>
       </el-form-item>
     </el-form>
     <!-- 表格 -->
@@ -106,18 +138,13 @@ const handleCurrentChange = (page) => {
     </el-table>
 
     <!-- 分页 -->
-     <el-pagination
-      v-model:current-page="params.pagenum"
-      v-model:page-size="params.pagesize"
-      :page-sizes="[2, 3, 5, 8]"
-      :background="true"
-      layout="jumper, total, sizes, prev, pager, next"
-      :total="total"
-      @size-change="handleSizeChange"
-      @current-change="handleCurrentChange"
-      style="margin-top: 20px; justify-content: flex-end;"
-    />
+    <el-pagination v-model:current-page="params.pagenum" v-model:page-size="params.pagesize" :page-sizes="[2, 3, 5, 8]"
+      :background="true" layout="jumper, total, sizes, prev, pager, next" :total="total" @size-change="handleSizeChange"
+      @current-change="handleCurrentChange" style="margin-top: 20px; justify-content: flex-end;" />
   </page-container>
+
+  <!-- 抽屉 -->
+   <ArticleEdit ref="articleEditRef"></ArticleEdit>
 </template>
 
 <style lang="scss" scoped></style>
