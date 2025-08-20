@@ -1,6 +1,6 @@
 
 <template>
   <div>
-    文章管理
+    <h1>文章管理</h1>
   </div>
 </template>
