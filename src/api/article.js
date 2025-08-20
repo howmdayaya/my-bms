@@ -33,4 +33,23 @@ export const getArticleListService = (params) => {
   })
 }
 
+// 新增文章
+// data 需要是一个 FormData 对象
+export const addArticleService = (data) => {
+  return request.post('/my/article/add', data)
+}
+
+// 获取文章详情
+export const getArticleDetailService = (id) => {
+  return request.get('/my/article/info', {
+    params: {
+      id
+    }
+  })
+}
+
+// 编辑文章
+export const editArticleService = (data) => {
+  return request.put('/my/article/info', data)
+}
 

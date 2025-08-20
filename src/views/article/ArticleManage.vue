@@ -86,6 +86,21 @@
     getArticleList()
   }
 
+  // 添加或者编辑成功后，
+  const onSuccess = (type) => {
+    if (type === 'add') {
+      // 添加 就渲染最后一页
+      // （旧的总条数 + 新添加的那一条） 除以 每页条数 向上取整 就是最后一页
+      params.value.pagenum = Math.ceil((total.value + 1) / params.value.pagesize)
+      getArticleList()
+    }else {
+      //编辑 刷新当前页
+      getArticleList()
+    }
+
+  }
+
+
 </script>
 
 <template>
@@ -141,7 +156,7 @@
   </page-container>
 
   <!-- 抽屉 -->
-   <ArticleEdit ref="articleEditRef"></ArticleEdit>
+   <ArticleEdit ref="articleEditRef" @success="onSuccess"></ArticleEdit>
 </template>
 
 <style lang="scss" scoped></style>
