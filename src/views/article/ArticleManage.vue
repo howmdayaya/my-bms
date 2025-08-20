@@ -86,9 +86,6 @@
     getArticleList()
   }
 
-// 控制抽屉显示和隐藏
-const visibileDrawer = ref(false)
-
 </script>
 
 <template>
