@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useUserStore } from '@/stores'
 
 const routes = [
   {
@@ -37,6 +38,20 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+})
+
+// 路由守卫（登录）
+// 根据返回值决定， undefined和true 放行    默认就是放行
+// false 拦截回到from地址
+router.beforeEach((to,from)=>{
+  // 1. 未登录，如果访问非登录页，跳转到登录页，其他情况放行
+  const useStore = useUserStore()
+  if (!useStore.token && to.path !== '/login') {
+    return '/login'
+  }else{
+    // 2. 已登录，跳转到首页
+    return true
+  }
 })
 
 export default router
