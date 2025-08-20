@@ -19,7 +19,6 @@
 
 
   const onEditChannel = (row, $index) => {
-    // console.log(row, $index)
     dialog.value.open(row)
   }
   const onDelChannel = async (row, $index) => {
