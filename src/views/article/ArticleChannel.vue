@@ -1,5 +1,5 @@
 <script setup>
-  import { getArticleChannelService } from '@/api/article'
+  import { delArticleChannelService, getArticleChannelService } from '@/api/article'
   import { ref } from 'vue'
   import { Edit, Delete } from '@element-plus/icons-vue'
   import ChannelRdit from './components/ChannelRdit.vue'
@@ -22,8 +22,22 @@
     // console.log(row, $index)
     dialog.value.open(row)
   }
-  const onDelChannel = (row, $index) => {
+  const onDelChannel = async (row, $index) => {
+    // 确认删除
+    await ElMessageBox.confirm('确认删除吗？', '提示', {
+      type: 'warning',
+      confirmButtonText: '确定',
+      cancelButtonText: '取消'
+    })
 
+    // 发送删除请求
+    const res = await delArticleChannelService(row.id)
+    if (res.data.code === 0) {
+      ElMessage.success('删除成功')
+    } else {
+      ElMessage.error('删除失败')
+    }
+    getChannelList()
   }
 
   const onAddChannel = () => {

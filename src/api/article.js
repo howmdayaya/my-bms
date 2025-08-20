@@ -16,9 +16,13 @@ export const editArticleChannelService = (data) => {
 }
 
 
-/* // 删除文章分类
+// 删除文章分类
 export const delArticleChannelService = (id) => {
-  return request.delete(`/my/cate/del?id=${id}`)
-} */
+  return request.delete('/my/cate/del', {
+    params: {
+      id
+    }
+  })
+}
 
 
