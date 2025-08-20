@@ -3,6 +3,8 @@ import globals from 'globals'
 import js from '@eslint/js'
 import pluginVue from 'eslint-plugin-vue'
 import skipFormatting from '@vue/eslint-config-prettier/skip-formatting'
+import { ElMessage } from 'element-plus'
+import { ElLoading } from 'element-plus'
 
 export default defineConfig([
   {
@@ -16,6 +18,9 @@ export default defineConfig([
     languageOptions: {
       globals: {
         ...globals.browser,
+        ElMessage: 'readonly',
+        ElMessageBox: 'readonly',
+        ElLoading: 'readonly',
       },
     },
     rules: {

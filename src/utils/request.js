@@ -5,7 +5,7 @@ import router from '@/router'
 
 
 
-const baseURL = 'http://localhost:8080'
+const baseURL = 'https://big-event-vue-api-t.itheima.net'
 
 const instance = axios.create({
   // 基础路径
