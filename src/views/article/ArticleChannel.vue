@@ -1,5 +1,16 @@
+<script setup>
+
+</script>
+
 <template>
-  <div>
-    <h1>频道频道</h1>
-  </div>
+  <page-container title="文章分类">
+  <template #extra>
+    <el-button>添加分类</el-button>
+  </template>
+  主体部分，包含表格
+  </page-container>
 </template>
+
+<style lang="scss" scoped>
+
+</style>

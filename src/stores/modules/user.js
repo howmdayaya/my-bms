@@ -3,6 +3,7 @@ import { ref } from 'vue'
 
 // 用户模块 token setToken removeToken
 export const useUserStore = defineStore('user', () => {
+  // token
   const token = ref('')
   const setToken = (newToken) => {
     token.value = newToken
@@ -11,10 +12,26 @@ export const useUserStore = defineStore('user', () => {
     token.value = ''
   }
 
+  // 用户信息
+  const user = ref({})
+  const getUser = async () => {
+    const res = await userGetInfoService() // 获取用户信息
+    user.value = res.data.data
+  }
+  const setUser = (obj) => {
+    user.value = obj
+  }
+
+
   return {
     token,
     setToken,
-    removeToken
+    removeToken,
+
+    user,
+    getUser,
+    setUser
+
   }
 }, {
   persist: true
