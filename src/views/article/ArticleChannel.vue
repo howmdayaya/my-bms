@@ -2,9 +2,11 @@
   import { getArticleChannelService } from '@/api/article'
   import { ref } from 'vue'
   import { Edit, Delete } from '@element-plus/icons-vue'
+  import ChannelRdit from './components/ChannelRdit.vue'
 
   const channelList = ref([])
   const isLoading = ref(false)
+  const dialog = ref()
 
   const getChannelList = async () => {
     isLoading.value = true
@@ -18,10 +20,18 @@
 
   const onEditChannel = (row, $index) => {
     // console.log(row, $index)
-
+    dialog.value.open(row)
   }
   const onDelChannel = (row, $index) => {
 
+  }
+
+  const onAddChannel = () => {
+    dialog.value.open({})
+  }
+
+  const onSuccess = () => {
+    getChannelList()
   }
 
 </script>
@@ -29,7 +39,7 @@
 <template>
   <page-container title="文章分类">
     <template #extra>
-      <el-button>添加分类</el-button>
+      <el-button @click="onAddChannel">添加分类</el-button>
     </template>
     <el-table v-loading="isLoading" :data="channelList" style="width:100%">
       <el-table-column type="index" label="序号" width="100"></el-table-column>
@@ -46,6 +56,7 @@
         <el-empty description="暂无数据"></el-empty>
       </template>
     </el-table>
+    <channel-rdit ref="dialog" @success="onSuccess"></channel-rdit>
   </page-container>
 </template>
 
